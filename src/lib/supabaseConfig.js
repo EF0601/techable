@@ -29,21 +29,15 @@ export function getSupabaseConfig() {
   const publishableKey = readEnvValue("SUPABASE_PUBLISHABLE_KEY").trim();
 
   if (!url) {
-    throw new Error(
-      "Missing SUPABASE_URL. Copy .env.example to .env and configure your Supabase project URL."
-    );
+    throw new Error("Supabase configuration is missing (SUPABASE_URL).");
   }
 
   if (!publishableKey) {
-    throw new Error(
-      "Missing SUPABASE_PUBLISHABLE_KEY. Copy .env.example to .env and configure your public publishable key."
-    );
+    throw new Error("Supabase configuration is missing (SUPABASE_PUBLISHABLE_KEY).");
   }
 
   if (publishableKey.startsWith("sb_secret_")) {
-    throw new Error(
-      "Refusing to initialize frontend client with a secret key. Use SUPABASE_PUBLISHABLE_KEY instead."
-    );
+    throw new Error("Invalid frontend Supabase key.");
   }
 
   return { url, publishableKey };

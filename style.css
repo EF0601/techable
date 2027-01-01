@@ -21,7 +21,7 @@ body{
 }
 .btnContainers{
     display: grid;
-    grid-template-columns: repeat(4, 25%);
+    grid-template-columns: repeat(5, 20%);
 }
 .btnContainers > button{
     padding: 5px;

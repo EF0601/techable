@@ -30,6 +30,8 @@ function loadDatabaseModule() {
     return dbModulePromise;
 }
 
+const PROGRESS_DEBOUNCE_MS = 500;
+
 let lessonFile;
 
 async function loadTestFile() {
@@ -102,6 +104,10 @@ class lesson {
     source = "fallback"; // "official" | "supabase" | "fallback"
     isCompleted = false;
     completedAt = null;
+    progressSyncTimer = null;
+    pendingProgress = null;
+    isSyncingProgress = false;
+    progressSequence = 0;
 
     constructor(jsonString, { source = "fallback" } = {}) {
         let object;
@@ -150,11 +156,12 @@ class lesson {
         document.getElementById("pageCount").textContent = `${this.currentPage + 1}/${this.pageCount}`;
     }
 
-    syncProgress() {
+    syncProgress({ immediate = false } = {}) {
         if (this.pageCount === 0) {
             return;
         }
 
+        const wasCompleted = this.isCompleted;
         const reachedEnd = this.currentPage + 1 >= this.pageCount;
         if (reachedEnd) {
             this.isCompleted = true;
@@ -163,36 +170,100 @@ class lesson {
             }
         }
 
+        // Only official and supabase lessons persist progress; fallback/guest lessons do not write.
+        if (this.source !== "official" && this.source !== "supabase") {
+            return;
+        }
+
+        this.pendingProgress = {
+            currentPage: this.currentPage,
+            status: this.isCompleted ? "completed" : "in_progress",
+            completedAt: this.isCompleted ? this.completedAt : null,
+        };
+
+        // Flush immediately when a lesson is newly completed so completion is never lost.
+        const shouldFlushImmediately = immediate || (!wasCompleted && this.isCompleted);
+        if (shouldFlushImmediately) {
+            this.flushPendingProgress();
+            return;
+        }
+
+        if (this.progressSyncTimer !== null) {
+            clearTimeout(this.progressSyncTimer);
+        }
+        this.progressSyncTimer = setTimeout(() => {
+            this.progressSyncTimer = null;
+            this.flushPendingProgress();
+        }, PROGRESS_DEBOUNCE_MS);
+    }
+
+    flushPendingProgress() {
+        if (this.progressSyncTimer !== null) {
+            clearTimeout(this.progressSyncTimer);
+            this.progressSyncTimer = null;
+        }
+
+        if (!this.pendingProgress) {
+            return;
+        }
+
         // Official GitHub lessons NEVER write to public.user_lesson_progress (FK to public.lessons).
         if (this.source === "official" && this.slug) {
+            const snapshot = this.pendingProgress;
+            this.pendingProgress = null;
             saveOfficialProgress({
                 slug: this.slug,
-                currentPage: this.currentPage,
-                status: this.isCompleted ? "completed" : "in_progress",
-                completedAt: this.isCompleted ? this.completedAt : null,
+                currentPage: snapshot.currentPage,
+                status: snapshot.status,
+                completedAt: snapshot.completedAt,
             });
             return;
         }
 
+        // Serialize Supabase writes to prevent overlapping duplicate requests or out-of-order races.
         if (this.source === "supabase" && this.id != null) {
+            if (this.isSyncingProgress) {
+                return;
+            }
+
+            const snapshot = this.pendingProgress;
+            this.pendingProgress = null;
+            const seq = ++this.progressSequence;
+            this.isSyncingProgress = true;
+
             loadDatabaseModule()
                 .then(({ saveUserProgress }) =>
                     saveUserProgress({
                         lessonId: this.id,
-                        currentPage: this.currentPage,
-                        status: this.isCompleted ? "completed" : "in_progress",
-                        completedAt: this.isCompleted ? this.completedAt : null,
+                        currentPage: snapshot.currentPage,
+                        status: snapshot.status,
+                        completedAt: snapshot.completedAt,
                     })
                 )
                 .then(({ data, error }) => {
                     if (error) {
                         console.warn("Could not save lesson progress:", error);
-                    } else if (data?.completed_at) {
+                        const notice = document.getElementById("authStatusNotice");
+                        if (notice) {
+                            notice.textContent = "Could not save progress right now. Please try again later.";
+                        }
+                    } else if (seq === this.progressSequence && data?.completed_at) {
                         this.completedAt = data.completed_at;
                     }
                 })
                 .catch((err) => {
                     console.warn("Supabase progress sync unavailable:", err);
+                    const notice = document.getElementById("authStatusNotice");
+                    if (notice) {
+                        notice.textContent = "Progress sync unavailable right now.";
+                    }
+                })
+                .finally(() => {
+                    this.isSyncingProgress = false;
+                    // If newer navigation happened while the request was in flight, flush the latest state.
+                    if (this.pendingProgress) {
+                        this.flushPendingProgress();
+                    }
                 });
         }
     }
@@ -352,6 +423,16 @@ async function initialize() {
         });
         document.getElementById("backwardBtn").addEventListener("click", function () {
             lessonObject.backPage();
+        });
+
+        // Flush any pending debounced progress when leaving or hiding the page
+        window.addEventListener("pagehide", function () {
+            lessonObject?.flushPendingProgress();
+        });
+        document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "hidden") {
+                lessonObject?.flushPendingProgress();
+            }
         });
 
         // Non-blocking auth status update so official lessons render immediately

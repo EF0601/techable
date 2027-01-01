@@ -6,6 +6,11 @@ import { getSupabaseClient } from "./supabaseClient.js";
 import { isSupabaseConfigured } from "./supabaseConfig.js";
 import { getCurrentUser } from "./auth.js";
 
+const DEFAULT_COURSES_LIMIT = 50;
+const DEFAULT_MODULES_LIMIT = 100;
+const DEFAULT_LESSONS_LIMIT = 100;
+const DEFAULT_PROGRESS_LIMIT = 200;
+
 /**
  * Converts Supabase/PostgreSQL errors into clear, safe messages for the UI.
  */
@@ -60,7 +65,8 @@ export async function getPublishedCourses() {
     .from("courses")
     .select("id, slug, title, description, difficulty, sort_order")
     .eq("is_published", true)
-    .order("sort_order", { ascending: true });
+    .order("sort_order", { ascending: true })
+    .limit(DEFAULT_COURSES_LIMIT);
 
   if (error) {
     return {
@@ -88,7 +94,8 @@ export async function getModulesByCourse(courseId) {
     .select("id, course_id, slug, title, description, sort_order")
     .eq("course_id", courseId)
     .eq("is_published", true)
-    .order("sort_order", { ascending: true });
+    .order("sort_order", { ascending: true })
+    .limit(DEFAULT_MODULES_LIMIT);
 
   if (error) {
     return {
@@ -118,7 +125,8 @@ export async function getLessonsByModule(moduleId) {
     )
     .eq("module_id", moduleId)
     .eq("is_published", true)
-    .order("sort_order", { ascending: true });
+    .order("sort_order", { ascending: true })
+    .limit(DEFAULT_LESSONS_LIMIT);
 
   if (error) {
     return {
@@ -237,7 +245,9 @@ export async function getUserProgress(lessonId = null) {
   if (lessonId != null && lessonId !== "") {
     query = query.eq("lesson_id", lessonId).maybeSingle();
   } else {
-    query = query.order("updated_at", { ascending: false });
+    query = query
+      .order("updated_at", { ascending: false })
+      .limit(DEFAULT_PROGRESS_LIMIT);
   }
 
   const { data, error } = await query;
