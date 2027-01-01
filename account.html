@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techable: Account</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.121.0"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="topbarContainer">
+        <div class="topbar">
+            <div>
+                <b>Techable Account</b>
+                <p id="accountSubtitle">Sign in or manage your learner profile</p>
+            </div>
+            <div class="btnContainers accountNav">
+                <a class="navBtn" href="./index.html">Home</a>
+                <button id="topLogoutBtn" class="navBtn hidden" type="button">Log Out</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="authMain">
+        <!-- Global status / error message -->
+        <div id="statusMessage" class="statusBanner hidden" role="status" aria-live="polite"></div>
+
+        <!-- Guest View: Login & Registration -->
+        <section id="guestSection" class="card">
+            <div class="authTabs" role="tablist">
+                <button id="loginTabBtn" class="tabBtn active" type="button" role="tab" aria-selected="true">
+                    Log In
+                </button>
+                <button id="registerTabBtn" class="tabBtn" type="button" role="tab" aria-selected="false">
+                    Create Account
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="authForm" novalidate>
+                <h2>Log In to Techable</h2>
+                <label class="fieldLabel" for="loginEmail">Email</label>
+                <input id="loginEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+
+                <label class="fieldLabel" for="loginPassword">Password</label>
+                <input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+
+                <button id="loginSubmitBtn" class="primaryBtn" type="submit">Log In</button>
+            </form>
+
+            <!-- Registration Form (No role field: all new accounts receive 'learner') -->
+            <form id="registerForm" class="authForm hidden" novalidate>
+                <h2>Create a Learner Account</h2>
+                <label class="fieldLabel" for="registerName">Display Name</label>
+                <input id="registerName" name="displayName" type="text" autocomplete="name" maxlength="80" placeholder="Your name">
+
+                <label class="fieldLabel" for="registerEmail">Email</label>
+                <input id="registerEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+
+                <label class="fieldLabel" for="registerPassword">Password (at least 6 characters)</label>
+                <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="6" required placeholder="Create a password">
+
+                <label class="fieldLabel" for="registerConfirmPassword">Confirm Password</label>
+                <input id="registerConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="Re-enter your password">
+
+                <button id="registerSubmitBtn" class="primaryBtn" type="submit">Create Account</button>
+            </form>
+
+            <!-- Protected Feature Notice for Guests -->
+            <div class="protectedNotice">
+                <h3>Learner-Only Features</h3>
+                <p>Sign in to save your lesson progress across sessions, track your XP, and manage your learner profile.</p>
+            </div>
+        </section>
+
+        <!-- Authenticated Learner View: Profile & Protected Progress -->
+        <section id="learnerSection" class="hidden">
+            <div class="card">
+                <div class="profileHeader">
+                    <div>
+                        <h2 id="profileDisplayName">Learner</h2>
+                        <p id="profileEmail" class="mutedText"></p>
+                    </div>
+                    <div class="profileBadges">
+                        <span id="profileRoleBadge" class="badge">Role: learner</span>
+                        <span id="profileXpBadge" class="badge">0 XP</span>
+                    </div>
+                </div>
+                <p id="profileMemberSince" class="mutedText"></p>
+
+                <form id="profileForm" class="authForm" novalidate>
+                    <h3>Edit Profile</h3>
+                    <label class="fieldLabel" for="editDisplayName">Display Name</label>
+                    <input id="editDisplayName" name="displayName" type="text" maxlength="80" placeholder="Your display name">
+
+                    <label class="fieldLabel" for="editAvatarUrl">Avatar URL (optional)</label>
+                    <input id="editAvatarUrl" name="avatarUrl" type="url" placeholder="https://example.com/avatar.png">
+
+                    <div class="formActions">
+                        <button id="saveProfileBtn" class="primaryBtn" type="submit">Save Profile</button>
+                        <button id="logoutBtn" class="secondaryBtn" type="button">Log Out</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Protected Learner-Only Section -->
+            <div class="card">
+                <h2>My Learning Progress</h2>
+                <p class="mutedText">Only visible while signed in. Progress syncs automatically on published lessons.</p>
+                <div id="progressList" class="progressList">
+                    <p class="mutedText">Loading progress...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="footerContainer">
+        <footer>
+            <div>
+                <h3>Techable</h3>
+                <i>Teachable, reachable, elite</i>
+            </div>
+        </footer>
+    </div>
+
+    <script src="./src/config/env.js"></script>
+    <script type="module" src="./src/pages/account.js"></script>
+</body>
+</html>

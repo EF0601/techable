@@ -3,10 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Techable: Main</title>
+    <title>Techable: Official Lessons</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <a href="./lesson.html">Click here to try</a>
-    <p>Page coming soon</p>
+    <div class="topbarContainer">
+        <div class="topbar">
+            <div>
+                <b>Techable</b>
+                <p>Interactive digital literacy lessons</p>
+            </div>
+            <div class="btnContainers accountNav">
+                <a class="navBtn" href="./account.html">Account</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="authMain">
+        <section class="card">
+            <h1>Official Lessons</h1>
+            <p class="mutedText">Maintained by the Techable team.</p>
+            <div id="catalogStatus" class="statusBanner status-info" role="status" aria-live="polite">
+                Loading official lessons...
+            </div>
+            <div id="catalogList" class="catalogList"></div>
+        </section>
+    </main>
+
+    <div class="footerContainer">
+        <footer>
+            <div>
+                <h3>Techable</h3>
+                <i>Teachable, reachable, elite</i>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="./src/pages/catalog.js"></script>
 </body>
 </html>

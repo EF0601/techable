@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lesson</title>
     <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.121.0"
+        }
+    }
+    </script>
 </head>
 <body>
     <div class="topbarContainer">
@@ -12,13 +19,15 @@
         <div>
             <b id="lessonTitle">Title</b>
             <p id="lessonDescription">Description</p>
+            <p id="authStatusNotice" class="mutedText"></p>
         </div>
         <div class="btnContainers">
             <!-- settings -->
-             <button>Settings</button>
-             <button>Theme</button>
-             <button>Help</button>
-             <button>Back</button>
+             <button class="navBtn">Settings</button>
+             <button class="navBtn">Theme</button>
+             <button class="navBtn">Help</button>
+             <a class="navBtn" href="./index.html">Home</a>
+             <a id="accountBtn" class="navBtn" href="./account.html">Sign In</a>
         </div>
     </div>
     </div>
@@ -39,9 +48,12 @@
                 <h3>Techable</h3>
                 <i>Teachable, reachable, elite</i>
             </div>
-            <button>Report content...</button>
+            <div>
+                <button class="navBtn">Report content...</button>
+            </div>
         </footer>
     </div>
 </body>
-<script src="./main.js"></script>
+<script src="./src/config/env.js"></script>
+<script type="module" src="./main.js"></script>
 </html>
