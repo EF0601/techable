@@ -1,0 +1,27 @@
+{
+    "title": "Learning to code",
+    "description": "This lesson will teach you the basics of Javascript programming. You will learn how to print 'Hello, World.'",
+    "difficulty": "easy",
+    "experience": 100,
+    "pages": [
+        {
+            "title": "Opening the IDE",
+            "content": "To start, let's open VSCode. Just double click on the icon.",
+            "type": "Page",
+            "interactionRequired": false
+        },
+        {
+            "title": "Typing the code",
+            "content": "Let's type some code. Type the following code: <code>console.log('Hello, World');</code>",
+            "type": "Page",
+            "interactionRequired": false
+        },
+        {
+            "title": "Run the code",
+            "content": "Run the code by pressing run! What does it show?",
+            "type": "Quiz",
+            "interactionRequired": true
+        }
+    ]
+
+}
