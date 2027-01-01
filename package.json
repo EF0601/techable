@@ -1,0 +1,14 @@
+{
+  "name": "techable",
+  "version": "0.1.0",
+  "private": true,
+  "description": "College Board WE Service digital literacy website (Techable)",
+  "type": "module",
+  "scripts": {
+    "env:generate": "node scripts/generate-env.mjs",
+    "test:supabase": "node scripts/check-supabase-config.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0"
+  }
+}

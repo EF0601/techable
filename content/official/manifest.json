@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "slug": "learning-to-code",
+      "title": "Learning to code",
+      "description": "This lesson will teach you the basics of Javascript programming. You will learn how to print 'Hello, World.'",
+      "category": "coding-basics",
+      "difficulty": "easy",
+      "experience": 100,
+      "slideCount": 3,
+      "file": "lessons/learning-to-code.json"
+    }
+  ]
+}
