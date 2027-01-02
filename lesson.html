@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,32 +14,42 @@
     }
     </script>
 </head>
+
 <body>
     <div class="topbarContainer">
         <div class="topbar">
-        <div>
-            <b id="lessonTitle">Title</b>
-            <p id="lessonDescription">Description</p>
-            <p id="authStatusNotice" class="mutedText"></p>
+            <div>
+                <b id="lessonTitle">Title</b>
+                <p id="lessonDescription">Description</p>
+                <p id="authStatusNotice" class="mutedText"></p>
+            </div>
+            <div class="btnContainers">
+                <!-- settings -->
+                <button class="navBtn"><img src="./media/icons/settings_24dp_000_FILL0_wght300_GRAD0_opsz24.svg"
+                        alt="settings icon" title="open settings"></button>
+                <button class="navBtn"><img
+                        src="./media/icons/brightness_medium_24dp_000_FILL0_wght300_GRAD0_opsz24.svg" alt="theme icon"
+                        title="change theme"></button>
+                <button class="navBtn"><img src="./media/icons/help_24dp_000_FILL0_wght300_GRAD0_opsz24.svg"
+                        alt="help icon" title="help"></button>
+                <a class="navBtn" href="./index.html"><img
+                        src="./media/icons/home_24dp_000_FILL0_wght300_GRAD0_opsz24.svg" alt="home icon"
+                        title="home"></a>
+                <a id="accountBtn" class="navBtn" href="./account.html"><img
+                        src="./media/icons/login_24dp_000_FILL0_wght300_GRAD0_opsz24.svg" alt="login icon" title="Log in"></a>
+            </div>
         </div>
-        <div class="btnContainers">
-            <!-- settings -->
-             <button class="navBtn">Settings</button>
-             <button class="navBtn">Theme</button>
-             <button class="navBtn">Help</button>
-             <a class="navBtn" href="./index.html">Home</a>
-             <a id="accountBtn" class="navBtn" href="./account.html">Sign In</a>
-        </div>
-    </div>
     </div>
     <div class="contentContainer">
         <div id="content">
             <h1>Title</h1>
             <p id="contentBody">Content</p>
             <div id="bottomBar">
-                <button id="backwardBtn"><-</button>
+                <button id="backwardBtn"><img src="./media/icons/arrow_back_24dp_000_FILL0_wght300_GRAD0_opsz24.svg"
+                        alt="go back" title="go back a slide"></button>
                 <button id="pageCount">0/0</button>
-                <button id="forwardBtn">-></button>
+                <button id="forwardBtn"><img src="./media/icons/arrow_forward_24dp_000_FILL0_wght300_GRAD0_opsz24.svg"
+                        alt="go forward" title="go forward a slide"></button>
             </div>
         </div>
     </div>
@@ -56,4 +67,5 @@
 </body>
 <script src="./src/config/env.js"></script>
 <script type="module" src="./main.js"></script>
+
 </html>

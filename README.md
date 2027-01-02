@@ -5,7 +5,7 @@ College Board WE Service digital literacy website built to teach people using in
 ## Tech Stack
 - **Frontend:** Vanilla HTML5, CSS3, and JavaScript (native ES modules + import map; no framework required)
 - **Backend:** Supabase (PostgreSQL, Supabase Auth, Data API, Row Level Security)
-- **Hosting (planned):** GitHub Pages (static files)
+- **Hosting:** GitHub Pages (static files)
 
 ## Project Structure
 ```text
@@ -50,3 +50,9 @@ techable/
 ## Documentation
 - [Supabase Setup Guide](docs/supabase-setup.md)
 - [Backend Architecture](docs/backend-architecture.md)
+
+## Attribution
+- Icons by [Google Fonts](https://fonts.google.com/icons), which is licensed under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0.html)
+
+## License
+View the MIT license [here](LICENSE).
