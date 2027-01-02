@@ -334,10 +334,6 @@ async function updateAuthUI(lessonSource = null) {
     if (!accountBtn || !authStatusNotice) return;
 
     if (!isSupabaseConfigured()) {
-        const icon = accountBtn.querySelector("img");
-        icon.src = "./media/icons/person_24dp_000_FILL0_wght300_GRAD0_opsz24.svg";
-        icon.alt = "account icon";
-        icon.title = "open account";
         authStatusNotice.textContent =
             lessonSource === "official"
                 ? "Official lesson • Progress saved locally in this browser"

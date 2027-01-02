@@ -25,18 +25,16 @@
             </div>
             <div class="btnContainers">
                 <!-- settings -->
-                <button class="navBtn"><img src="./media/icons/settings_24dp_000_FILL0_wght300_GRAD0_opsz24.svg"
-                        alt="settings icon" title="open settings"></button>
-                <button class="navBtn"><img
-                        src="./media/icons/brightness_medium_24dp_000_FILL0_wght300_GRAD0_opsz24.svg" alt="theme icon"
-                        title="change theme"></button>
-                <button class="navBtn"><img src="./media/icons/help_24dp_000_FILL0_wght300_GRAD0_opsz24.svg"
-                        alt="help icon" title="help"></button>
-                <a class="navBtn" href="./index.html"><img
-                        src="./media/icons/home_24dp_000_FILL0_wght300_GRAD0_opsz24.svg" alt="home icon"
-                        title="home"></a>
-                <a id="accountBtn" class="navBtn" href="./account.html"><img
-                        src="./media/icons/login_24dp_000_FILL0_wght300_GRAD0_opsz24.svg" alt="login icon" title="Log in"></a>
+                <button class="navBtn"><img class="icon" src="./media/icons/settings_black.svg" alt="settings icon"
+                        title="open settings"></button>
+                <button class="navBtn"><img class="icon" src="./media/icons/theme_black.svg" alt="theme icon"
+                        title="Change theme" id="changeThemeBtn"></button>
+                <button class="navBtn"><img class="icon" src="./media/icons/help_black.svg" alt="help icon"
+                        title="help"></button>
+                <a class="navBtn" href="./index.html"><img class="icon" src="./media/icons/home_black.svg"
+                        alt="home icon" title="home"></a>
+                <a id="accountBtn" class="navBtn" href="./account.html"><img class="icon"
+                        src="./media/icons/login_black.svg" alt="login icon" title="Log in"></a>
             </div>
         </div>
     </div>
@@ -45,11 +43,10 @@
             <h1>Title</h1>
             <p id="contentBody">Content</p>
             <div id="bottomBar">
-                <button id="backwardBtn"><img src="./media/icons/arrow_back_24dp_000_FILL0_wght300_GRAD0_opsz24.svg"
-                        alt="go back" title="go back a slide"></button>
+                <button id="backwardBtn"><img class="icon" src="./media/icons/arrow-back_black.svg" alt="go back"
+                        title="go back a slide"></button>
                 <button id="pageCount">0/0</button>
-                <button id="forwardBtn"><img src="./media/icons/arrow_forward_24dp_000_FILL0_wght300_GRAD0_opsz24.svg"
-                        alt="go forward" title="go forward a slide"></button>
+                <button id="forwardBtn"><img class="icon" src="./media/icons/arrow-forward_black.svg"></button>
             </div>
         </div>
     </div>
@@ -67,5 +64,6 @@
 </body>
 <script src="./src/config/env.js"></script>
 <script type="module" src="./main.js"></script>
+<script type="module" src="./ui-helper.js"></script>
 
 </html>
